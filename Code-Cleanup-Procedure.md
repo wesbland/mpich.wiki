@@ -94,7 +94,69 @@ Save and close the file and let Git do it's work. Now if you look at the log (or
 
 `git filter-branch -f --tree-filter "maint/code-cleanup.sh --all --recursive" -- 596c4f47efea..HEAD`
 
-This is the big command that's going to take a while. Go get lunch/dinner/drinks/watch a movie. This will take about 3-4 minutes per commit in your branch. This will run the code cleanup script on every patch in your branch _without_ resolving merge conflicts. This is important because otherwise every patch would conflict with the one before it. When you're done, your branch will be converted to have all of the formatting compliant with the code cleanup script. You will also have an old reference sitting around that `git filter-branch` keeps as a backup called `refs/original/refs/heads/<your_branch_here>`. Ignore that one for now (you can clean it up later) and let's focus on the new one. At this point, you can check your branch to make sure everything looks like you think it should.
+This is the big command that's going to take a while. Go get lunch/dinner/drinks/watch a movie. This will take about 3-4 minutes per commit in your branch. This will run the code cleanup script on every patch in your branch _without_ resolving merge conflicts. This is important because otherwise every patch would conflict with the one before it.
+
+There will be a lot of output for each patch that looks like this:
+
+```
+Rewrite 89a8485e559013977dba3f7a4379391acb407274 (3/3) (226 seconds passed, remaining 0 predicted)    indent: src/mpi/debugger/tvtest.c:34: Warning:old style assignment ambiguity in "=-".  Assuming "= -"
+
+indent: src/mpi/romio/adio/ad_gpfs/ad_gpfs_rdcoll.c:519: Warning:old style assignment ambiguity in "=-".  Assuming "= -"
+
+indent: src/mpi/romio/adio/ad_gpfs/ad_gpfs_rdcoll.c:519: Warning:old style assignment ambiguity in "=-".  Assuming "= -"
+
+indent: src/mpi/romio/adio/ad_gpfs/ad_gpfs_wrcoll.c:651: Warning:old style assignment ambiguity in "=-".  Assuming "= -"
+
+indent: src/mpi/romio/adio/ad_gpfs/ad_gpfs_wrcoll.c:651: Warning:old style assignment ambiguity in "=-".  Assuming "= -"
+
+indent: src/mpi/romio/adio/ad_lustre/ad_lustre_hints.c:22: Warning:old style assignment ambiguity in "=-".  Assuming "= -"
+
+indent: src/mpi/romio/adio/ad_lustre/ad_lustre_open.c:24: Warning:old style assignment ambiguity in "=-".  Assuming "= -"
+
+indent: src/mpi/romio/adio/ad_lustre/ad_lustre_rwcontig.c:69: Warning:old style assignment ambiguity in "=-".  Assuming "= -"
+
+indent: src/mpi/romio/adio/ad_lustre/ad_lustre_rwcontig.c:143: Warning:old style assignment ambiguity in "=-".  Assuming "= -"
+
+indent: src/mpi/romio/adio/ad_nfs/ad_nfs_iwrite.c:59: Warning:old style assignment ambiguity in "=-".  Assuming "= -"
+
+indent: src/mpi/romio/adio/ad_nfs/ad_nfs_read.c:18: Warning:old style assignment ambiguity in "=-".  Assuming "= -"
+
+indent: src/mpi/romio/adio/ad_nfs/ad_nfs_write.c:18: Warning:old style assignment ambiguity in "=-".  Assuming "= -"
+
+indent: src/mpi/romio/adio/ad_nfs/ad_nfs_write.c:100: Warning:old style assignment ambiguity in "=-".  Assuming "= -"
+
+indent: src/mpi/romio/adio/ad_xfs/ad_xfs_read.c:23: Warning:old style assignment ambiguity in "=-".  Assuming "= -"
+
+indent: src/mpi/romio/adio/ad_xfs/ad_xfs_write.c:24: Warning:old style assignment ambiguity in "=-".  Assuming "= -"
+
+indent: src/mpi/romio/adio/common/ad_iwrite.c:88: Warning:old style assignment ambiguity in "=-".  Assuming "= -"
+
+indent: src/mpi/romio/adio/common/ad_read_coll.c:515: Warning:old style assignment ambiguity in "=-".  Assuming "= -"
+
+indent: src/mpi/romio/adio/common/ad_read_coll.c:515: Warning:old style assignment ambiguity in "=-".  Assuming "= -"
+
+indent: src/mpi/romio/adio/common/ad_write_coll.c:315: Warning:old style assignment ambiguity in "=-".  Assuming "= -"
+
+indent: src/mpi/romio/adio/common/ad_write_coll.c:315: Warning:old style assignment ambiguity in "=-".  Assuming "= -"
+
+indent: src/mpi/romio/adio/common/ad_write_nolock.c:31: Warning:old style assignment ambiguity in "=-".  Assuming "= -"
+
+indent: src/mpi/romio/adio/common/ad_write_nolock.c:32: Warning:old style assignment ambiguity in "=-".  Assuming "= -"
+
+indent: src/mpi/romio/adio/common/system_hints.c:63: Warning:old style assignment ambiguity in "=-".  Assuming "= -"
+
+indent: src/mpi/romio/adio/common/system_hints.c:143: Warning:old style assignment ambiguity in "=-".  Assuming "= -"
+
+indent: src/mpi/romio/test/big_extents.c:49: Warning:old style assignment ambiguity in "=-".  Assuming "= -"
+
+indent: src/pm/util/cmnargs.c:107: Warning:old style assignment ambiguity in "=-".  Assuming "= -"
+
+indent: src/pm/util/cmnargs.c:114: Warning:old style assignment ambiguity in "=-".  Assuming "= -"
+
+indent: src/pm/util/process.h:61: Warning:old style assignment ambiguity in "=-".  Assuming "= -"
+```
+
+When you're done, your branch will be converted to have all of the formatting compliant with the code cleanup script. You will also have an old reference sitting around that `git filter-branch` keeps as a backup called `refs/original/refs/heads/<your_branch_here>`. Ignore that one for now (you can clean it up later) and let's focus on the new one. At this point, you can check your branch to make sure everything looks like you think it should.
 
 Time to move to phase two...
 
