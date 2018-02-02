@@ -8,7 +8,7 @@ You will also want to closely verify the results of this work to make sure they 
 
 ## TL;DR
 
-You'll need to go through this process for each of your branches, so here's the short version of the commands. Details after this section.
+You'll need to go through this process for each of your branches, so here's the short version of the commands. Details after this section. Also, don't forget to set up the hooks to avoid problems in the future at the bottom of the page.
 
 ```
 git rebase -i 596c4f47efea
