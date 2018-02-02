@@ -177,3 +177,21 @@ It's possible that you'll run into conflicts during this rebase. Fix them as the
 3. Celebrate
 
 At this point, your branch should look correct. Your branch should not contain a bunch of formatting fixes, but should look pretty much like they did before. Make sure all of that is true before pushing your branch to any remote and overwriting previous work.
+
+## Keep From Screwing Up the Future
+
+There are two things you can to do make sure things don't end up looking bad again in the future.
+
+### Add a pre-commit hook to your local repository
+
+Pre commit hooks are scripts that get run whenever you create a commit. This hook will make sure you don't add bad formatting or whitespace and if you do, it will tell you about it so you can fix it. It will _not_ fix it for you.
+
+https://gist.github.com/wesbland/3546c4483ceffe129a6e7fc4105fbf75#file-pre-commit
+
+Save the file into your MPICH source directory under `.git/hooks/pre-commit`. From now on, whenever you create a commit, it will be run. If, for some reason, you _really_ need to ignore it, you can do so by adding `-n` to your `git commit` command.
+
+### Add a hook to your Jenkins/GitHub CI testing
+
+If you're running a Jenkins server, this is the hook you'll need to make check for bad formatting. I'll assume you know how to do that:
+
+https://gist.github.com/wesbland/3546c4483ceffe129a6e7fc4105fbf75#file-github_hook
